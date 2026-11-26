@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informar jugando</title>
+<meta name="description" content="Tres infografías interactivas sobre cómo se informa la gente joven y cómo se cuentan las noticias de videojuegos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1d1457;--y:#ffd400;--p:#ff3fa4;--c:#19e3ff;--card:#4331b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.55 Nunito,system-ui,sans-serif;font-weight:600;color:#fff;background:#4a5cf0 linear-gradient(165deg,#6a3df0,#4a5cf0 55%,#2f8bff)}
+a{color:inherit}
+.d{font-family:"Lilita One","Arial Black",Impact,sans-serif;font-weight:400}
+.hero{position:relative;overflow:hidden;padding:70px 20px 54px;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;left:50%;top:50%;border:3px solid rgba(25,227,255,.5);border-radius:50%;transform:translate(-50%,-50%);animation:storm 7s linear infinite}
+.hero:before{width:520px;height:520px}.hero:after{width:520px;height:520px;animation-delay:-3.5s}
+@keyframes storm{from{transform:translate(-50%,-50%) scale(1.5);opacity:0}30%{opacity:1}to{transform:translate(-50%,-50%) scale(.2);opacity:0}}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:clamp(52px,16vw,120px);line-height:.88;text-transform:uppercase;text-shadow:5px 5px 0 var(--k);transform:skew(-6deg) rotate(-2deg)}
+.hero h1 span{color:var(--y);display:block}
+.hero p{max-width:540px;margin:26px auto;font-size:18px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.nav a{background:var(--y);color:var(--k);padding:10px 16px;border:3px solid var(--k);box-shadow:4px 4px 0 var(--k);text-decoration:none;font-weight:800;transform:skew(-6deg)}
+.nav a:hover,.nav a:focus-visible{background:#fff;outline:none;transform:skew(-6deg) translateY(-3px)}
+.sec{padding:56px 16px 6px}
+.story{max-width:680px;margin:0 auto 20px}
+.story .tag{display:inline-block;background:var(--p);color:#fff;padding:3px 14px;font-size:22px;transform:skew(-8deg);border:3px solid var(--k);box-shadow:3px 3px 0 var(--k);margin-bottom:10px}
+.story p{font-size:18px}
+.card{max-width:680px;margin:0 auto;background:var(--card);border:3px solid #fff;border-radius:14px;box-shadow:8px 8px 0 var(--k);padding:22px 18px 24px;opacity:0;transform:translateY(24px) rotate(-.6deg);transition:opacity .6s,transform .6s}
+.card.on{opacity:1;transform:rotate(-.6deg)}
+#r2 .card.on{transform:rotate(.6deg)}#r3 .card.on{transform:rotate(-.3deg)}
+.card h2{font-size:clamp(26px,6.4vw,38px);line-height:1.04;margin-bottom:14px;text-shadow:3px 3px 0 var(--k)}
+.big{display:flex;gap:14px;align-items:center;margin:6px 0 16px}
+.big b{font-size:clamp(46px,14vw,76px);white-space:nowrap;line-height:.9;color:var(--y);text-shadow:4px 4px 0 var(--k)}
+.big small{font:700 14px/1.3 Nunito,system-ui,sans-serif}
+h3{font-size:19px;margin:22px 0 8px;color:var(--c)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:4px 0 8px}
+.lg i{display:inline-block;width:12px;height:12px;border:2px solid #fff;margin-right:5px;vertical-align:-1px}
+.ca{background:var(--c)}.cb{background:var(--p)}.cy{background:var(--y)}.cw{background:#fff}.cg{background:#7d79b3}
+.row{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;margin:9px 0;padding:2px;border-radius:6px}
+.row:hover span,.row:focus-visible span{color:var(--y)}
+.row:focus-visible{outline:3px solid var(--y)}
+.row span{font-size:14px}
+.t{height:24px;background:rgba(29,20,87,.45);border:2px solid #fff;border-radius:4px;margin-top:4px}
+.t i{display:block;height:100%;width:0;border-radius:2px;transition:width 1.1s cubic-bezier(.2,.7,.2,1);background:var(--c) repeating-linear-gradient(90deg,transparent 0 9px,rgba(0,0,0,.28) 9px 11px)}
+.t i.b{background-color:var(--p)}.t i.y{background-color:var(--y)}
+.on .t i{width:var(--w)}
+.ln{display:grid;grid-template-columns:1fr 54px;align-items:center;gap:8px;margin-top:4px}.ln .t{margin:0}
+.ln em{font-style:normal;font-weight:800;font-size:16px;text-align:right;color:var(--c);white-space:nowrap}.ln em.b{color:#ffb0dc}.ln em.y{color:var(--y)}
+.hot span:before{content:"Mayor brecha: ";color:var(--y);font-weight:800}
+.det{min-height:46px;margin-top:10px;padding:9px 12px;background:rgba(255,255,255,.16);border-left:5px solid var(--y);font-size:14px}
+.tabs{display:flex;gap:8px;margin:6px 0 10px}
+.tabs button{font:inherit;font-weight:800;border:3px solid #fff;background:none;color:#fff;padding:5px 18px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--y);color:var(--k);border-color:var(--y)}
+.tabs button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.sb{display:flex;height:44px;border:3px solid #fff;border-radius:8px;overflow:hidden}
+.sb span{flex:var(--w) 1 0;min-width:0;display:grid;place-items:center;color:var(--k);font-weight:800;font-size:14px;transition:flex-grow .8s}
+.rk{list-style:none}
+.rk li{display:grid;grid-template-columns:86px 1fr;align-items:center;gap:8px;margin:7px 0;font-size:14px}
+.nota{margin-top:20px;padding-top:12px;border-top:3px dashed rgba(255,255,255,.4);font-size:13.5px}
+.met{margin-top:10px;font-size:12px;color:#e4e2ff}
+.met a{color:var(--c)}
+.cta{display:block;width:100%;margin-top:18px;background:var(--y);color:var(--k);text-align:center;font:inherit;font-family:"Lilita One","Arial Black",Impact,sans-serif;font-size:22px;padding:12px;border:3px solid var(--k);box-shadow:5px 5px 0 var(--k);text-decoration:none;cursor:pointer}
+.cta:hover,.cta:focus-visible{background:#fff;outline:none;transform:translate(-2px,-2px)}
+.vs{display:flex;justify-content:center;margin:0 0 -14px;position:relative;z-index:2}
+.vs b{background:var(--p);font-size:30px;padding:2px 16px;border:3px solid #fff;transform:rotate(-5deg);box-shadow:3px 3px 0 var(--k)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.it{border:3px solid #fff;border-radius:12px;padding:18px 12px 12px}
+.it.tk{background:linear-gradient(160deg,#a24bff,#6a2fd6)}.it.dc{background:linear-gradient(160deg,#4c7dff,#2f55d4)}
+.it h3{margin:0;color:#fff;font-size:24px}
+.it .n{font-size:clamp(30px,8vw,42px);line-height:1;color:var(--y);text-shadow:3px 3px 0 var(--k)}
+.it small{display:block;font-size:12.5px;line-height:1.3;margin:3px 0 8px}
+.it .n,.chip,.ring b{white-space:nowrap}.chip{display:inline-block;background:var(--k);border-radius:20px;padding:2px 10px;font-size:12px;margin:2px 2px 2px 0}
+.it .t{height:18px}.it .ln{grid-template-columns:1fr 44px}.it .ln em{font-size:14px}
+.it .row{margin:5px 0}.it .row span{font-size:13px}
+.ringbox{display:flex;gap:16px;align-items:center;margin:8px 0 14px}
+.ring{--v:0;flex:none;width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--p) calc(var(--v)*1%),rgba(255,255,255,.16) 0);display:grid;place-items:center;position:relative}
+.ring:before{content:"";position:absolute;inset:14px;background:var(--card);border-radius:50%}
+.ring b{position:relative;font-size:34px}
+.clock{margin:10px 0}
+.clock label{display:block;font-size:15px;margin-bottom:6px}
+.clock output{color:var(--y);font-size:24px}
+input[type=range]{width:100%;accent-color:var(--y);height:30px}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.st div{border:3px solid #fff;border-radius:12px;padding:12px;transition:opacity .5s,background .5s;font-size:14px}
+.st h3{margin:0 0 4px;color:#fff;font-size:20px}
+.st .f{background:#b3227f}.st .o{background:#1f7fc4;opacity:.45}.st .o.ok{opacity:1}
+.st em{font-style:normal;font-weight:800;color:var(--y)}
+.end{padding:60px 20px;text-align:center}
+.end h2{font-size:clamp(32px,8vw,56px);line-height:1;text-shadow:4px 4px 0 var(--k);transform:skew(-5deg)}
+.end p{max-width:520px;margin:14px auto 0}
+footer{background:#2a1f8f;padding:20px;font-size:12.5px;color:#e4e2ff}
+footer div{max-width:680px;margin:0 auto}
+@media(max-width:440px){.duo,.st{grid-template-columns:1fr}.ringbox{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<h1 class="d">Informar <span>jugando</span></h1>
+<p>Tres rondas de datos para entender cómo se informa la gente joven y cómo llegan las noticias a una comunidad gamer.</p>
+<nav class="nav" aria-label="Rondas">
+<a href="#r1">Ronda 1: jóvenes y redes</a><a href="#r2">Ronda 2: TikTok y Discord</a><a href="#r3">Ronda 3: rumor y oficial</a>
+</nav>
+</header>
+
+<main>
+<!-- RONDA 1 -->
+<section class="sec" id="r1">
+<div class="story"><span class="tag d">Ronda 1</span>
+<p>Antes de contar noticias de videojuegos hay que saber dónde está la audiencia. Los datos del Instituto Reuters de la Universidad de Oxford muestran que, entre los 18 y 24 años, las redes sociales ya son la puerta de entrada principal.</p></div>
+<article class="card">
+<h2 class="d">Las redes ya son la primera fuente de noticias de los jóvenes</h2>
+<div class="big d"><b>39 %</b><small>de los jóvenes de 18 a 24 años se informa principalmente en redes sociales. En 2015 era 21 %.</small></div>
+
+<h3 class="d">Jóvenes frente a mayores</h3>
+<div class="lg"><span><i class="ca"></i>Jóvenes (18 a 24 años)</span><span><i class="cb"></i>Mayores de 54 años</span></div>
+<div id="rows1"></div>
+<p class="det" aria-live="polite">Toca una fila para ver qué significa.</p>
+
+<h3 class="d">¿Cuál es su fuente principal?</h3>
+<div class="tabs" role="group" aria-label="Año"><button type="button" data-y="2015" aria-pressed="false">2015</button><button type="button" data-y="2025" aria-pressed="true">2025</button></div>
+<div class="sb" id="sb"></div>
+<div class="lg"><span><i class="ca"></i>Redes sociales</span><span><i class="cy"></i>Sitios y apps de medios</span><span><i class="cw"></i>Televisión</span><span><i class="cg"></i>Otras (resto)</span></div>
+
+<h3 class="d">Redes que usan para informarse cada semana</h3>
+<ul class="rk" id="rk"></ul>
+
+<p class="nota"><b>Ojo.</b> Son promedios de decenas de países y no miden solo a Chile. En Chile, el Digital News Report 2026 registra para todas las edades que 45 % evita las noticias y 34 % confía en ellas.</p>
+<p class="met">Fuente: Instituto Reuters, <a href="https://reutersinstitute.politics.ox.ac.uk/comprender-las-audiencias-jovenes-en-una-epoca-de-cambios-veloces" target="_blank" rel="noopener">Comprender a las audiencias jóvenes</a> (abril de 2026), con datos del Digital News Report 2025. Mayores de 54: personas de 55 años o más. Videos breves: dato de 2024. Redes: promedio de 9 mercados. «Otras» es el resto hasta 100 %.</p>
+<button class="cta" type="button" data-share>Comparte este dato con tu equipo</button>
+</article></section>
+
+<!-- RONDA 2 -->
+<section class="sec" id="r2">
+<div class="story"><span class="tag d">Ronda 2</span>
+<p>En la comunidad de Fortnite, el video corto avisa y el servidor conversa. Rados es un buen caso: la misma noticia nace en TikTok y se discute en Discord.</p></div>
+<article class="card">
+<h2 class="d">TikTok avisa a cientos de miles; el Discord conversa con miles</h2>
+<div class="vs d"><b>×139</b></div>
+<div class="duo">
+<div class="it tk"><h3 class="d">TikTok</h3><div class="n d">434,1 mil</div><small>seguidores en @rados.sb</small>
+<span class="chip">29,2 M de me gusta</span><span class="chip">39,8 mil a 592,1 mil reproducciones por video</span><div id="s1"></div></div>
+<div class="it dc"><h3 class="d">Discord</h3><div class="n d">3.125</div><small>miembros en Radossb Comunidad</small>
+<span class="chip">canales de noticias y drops</span><span class="chip">equipos y sorteos</span><div id="s2"></div></div>
+</div>
+<p class="det" aria-live="polite">Toca una barra para ver qué hace cada plataforma.</p>
+<p class="nota"><b>Ojo.</b> Seguidores y miembros no miden lo mismo: uno es alcance, el otro participación. Las barras (escala de 1 a 10) son una valoración editorial, no una medición.</p>
+<p class="met">Fuente: capturas del perfil @rados.sb y del servidor Radossb Comunidad, al momento de la captura. ×139 = 434.100 ÷ 3.125.</p>
+<a class="cta" href="https://www.tiktok.com/@rados.sb" target="_blank" rel="noopener">Sigue a Rados en TikTok</a>
+</article></section>
+
+<!-- RONDA 3 -->
+<section class="sec" id="r3">
+<div class="story"><span class="tag d">Ronda 3</span>
+<p>Para el jugador competitivo, enterarse tarde duele; enterarse mal, más. Esa duda es real: cada vez más jóvenes dicen no saber qué es verdad en internet.</p></div>
+<article class="card">
+<h2 class="d">Entre el rumor y la nota oficial, el dato necesita fuente</h2>
+<div class="ringbox"><div class="ring d" id="ring"><b>0 %</b></div>
+<p>de los jóvenes se preocupa por distinguir qué es real y qué es falso en internet (2025). Hace tres años eran 8 puntos menos.</p></div>
+<h3 class="d">Mueve el reloj</h3>
+<div class="clock"><label for="hr">Horas desde que aparece la filtración: <output id="ho" class="d">0 h</output></label>
+<input id="hr" type="range" min="0" max="48" value="0"></div>
+<div class="st"><div class="f"><h3 class="d">Filtración</h3><em>Sin confirmar</em><br>Corre rápido, no tiene fuente verificable. Se publica con etiqueta de rumor.</div>
+<div class="o" id="of"><h3 class="d">Nota oficial</h3><em id="os">Pendiente</em><br><span id="ot">Todavía no hay respaldo del desarrollador.</span></div></div>
+<p class="det" id="rd" aria-live="polite">Hora 0: solo hay rumor. Cada pieza lo marca como no confirmado.</p>
+<p class="nota"><b>Ojo.</b> El reloj es un ejemplo ilustrativo (la nota oficial llega a las 30 h) y los casos de muestra no representan a toda la comunidad: en nuestra muestra de ejemplo, 1 de cada 4 rumores se confirmó tal cual.</p>
+<p class="met">Fuente: Instituto Reuters, <a href="https://reutersinstitute.politics.ox.ac.uk/comprender-las-audiencias-jovenes-en-una-epoca-de-cambios-veloces" target="_blank" rel="noopener">Comprender a las audiencias jóvenes</a> (60 % de preocupación, 2025). El reloj y la muestra son de ejemplo.</p>
+<a class="cta" href="https://discord.gg/yjZpZkdvsM" target="_blank" rel="noopener">Únete al Discord y pregunta antes de compartir</a>
+</article></section>
+</main>
+
+<section class="end"><h2 class="d">Informar también es acompañar a quien juega</h2>
+<p>Dato claro, fuente a la vista y una pregunta para conversar: así se cuenta una noticia en una comunidad gamer.</p></section>
+<footer><div>Prototipo de portal informativo. Diseño mobile first. Proyecto universitario sin relación oficial con Epic Games ni con los creadores mencionados.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const bars=(rows,max=100,u=" %")=>rows.map(r=>{const ln=(v,c)=>`<div class="ln"><div class="t"><i class="${c}" style="--w:${v/max*100}%"></i></div><em class="${c}">${v}${u}</em></div>`;return `<button type="button" class="row${r[4]?" hot":""}" data-d="${r[3]}"><span>${r[0]}</span>${ln(r[1],"")}${r[2]==null?"":ln(r[2],"b")}</button>`}).join("");
+
+$("#rows1").innerHTML=bars([
+["Se informa a diario",64,87,"Los jóvenes consumen noticias con menos frecuencia: se informan más de forma casual, mientras usan redes."],
+["Tiene alto interés en las noticias",35,52,"Solo un tercio de los jóvenes dice interesarse mucho por las noticias."],
+["Entra directo a sitios y apps de medios",14,28,"Los jóvenes llegan más por redes (40 %) y por buscadores (26 %) que directo a los medios."],
+["Ve videos breves de noticias cada semana",73,60,"Dato de 2024. Gran parte viene de videos verticales en TikTok e Instagram."],
+["Evita las noticias a veces o a menudo",42,37,"En todos, la razón principal es que afectan el ánimo. Los jóvenes suman que no les parecen relevantes o no las entienden."],
+["Usa IA para informarse cada semana",15,3,"Es el contraste más grande: 5 veces más que los mayores. Los jóvenes la usan sobre todo para simplificar noticias.",1]]);
+
+const S={2015:[21,36,28,15],2025:[39,24,21,16]},cl=["ca","cy","cw","cg"];
+$("#sb").innerHTML=cl.map(c=>`<span class="${c}" style="--w:0"></span>`).join("");
+function setY(y){document.querySelectorAll("#sb span").forEach((e,i)=>{e.style.setProperty("--w",S[y][i]);e.textContent=S[y][i]+" %"});
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.y==y))}
+setY(2025);
+$("#rk").innerHTML=[["Instagram",30],["YouTube",23],["TikTok",22],["Facebook",16]].map(r=>`<li>${r[0]}<div class="ln"><div class="t"><i class="y" style="--w:${r[1]/50*100}%"></i></div><em class="y">${r[1]} %</em></div></li>`).join("")+`<li style="display:block;font-size:12.5px;color:#e4e2ff">En 2014, Facebook lo usaba el 47 % de los jóvenes.</li>`;
+
+$("#s1").innerHTML=bars([["Alcance",9,null,"Un video bien contado sale del círculo de seguidores."],["Ritmo",9,null,"«Noticias última hora»: el dato en segundos."],["Conversación",3,null,"Los comentarios existen, pero el hilo se pierde rápido."],["Eventos y sorteos",4,null,"Se anuncian, pero se organizan en otro lado."]],10,"/10");
+$("#s2").innerHTML=bars([["Alcance",2,null,"Llega a quien ya es parte de la comunidad."],["Ritmo",5,null,"Un canal de noticias ordena lo nuevo."],["Conversación",9,null,"Chat general y canales por tema sostienen el debate."],["Eventos y sorteos",8,null,"Premios, eventos y búsqueda de equipo."]],10,"/10");
+
+document.addEventListener("click",e=>{
+ const r=e.target.closest(".row");
+ if(r){r.closest(".card").querySelector(".det").textContent=r.dataset.d;return}
+ const t=e.target.closest(".tabs button");if(t){setY(t.dataset.y);return}
+ const s=e.target.closest("[data-share]");
+ if(s){const u=location.href.split("#")[0];
+  if(navigator.share)navigator.share({title:"Informar jugando",url:u}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>{s.textContent="Enlace copiado"})}
+});
+
+const hr=$("#hr");
+function clock(){const h=+hr.value,ok=h>=30;$("#ho").textContent=h+" h";$("#of").classList.toggle("ok",ok);
+ $("#os").textContent=ok?"Publicada":"Pendiente";
+ $("#ot").textContent=ok?"Ya hay respaldo del desarrollador. Se compara con el rumor y se corrige lo que falló.":"Todavía no hay respaldo del desarrollador.";
+ $("#rd").textContent=ok?"Hora "+h+": salió la nota oficial. Cada pieza enlaza la fuente y aclara qué se confirmó.":"Hora "+h+": solo hay rumor. Cada pieza lo marca como no confirmado."}
+hr.addEventListener("input",clock);
+
+function ring(){let v=0;const R=$("#ring"),id=setInterval(()=>{v+=2;if(v>=60){v=60;clearInterval(id)}R.style.setProperty("--v",v);R.firstChild.textContent=v+" %"},25)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");if(x.target.closest("#r3"))ring();io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".card").forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
